@@ -2,33 +2,77 @@
 
 using namespace std;
 
-// TODO: set head to nullptr, load saved data, add sample patients if the list is empty
 HospitalSystem::HospitalSystem() {
+    head = nullptr;
+    loadFromFile();
+
+    // Add 20 sample patients only when no records exist
+    if (head == nullptr) {
+        seedSamplePatients();
+    }
 }
 
-// TODO: save data, then free the linked list
 HospitalSystem::~HospitalSystem() {
+    saveToFile();
+    clearList();
 }
 
-// TODO: delete every node in the linked list and set head to nullptr
 void HospitalSystem::clearList() {
+    Node* current = head;
+
+    while (current != nullptr) {
+        Node* nextNode = current->next;
+        delete current;
+        current = nextNode;
+    }
+
+    head = nullptr;
 }
 
-// TODO: walk the list and return the node with this patient ID (or nullptr)
 Node* HospitalSystem::findNode(int patientID) {
+    Node* current = head;
+
+    while (current != nullptr) {
+        if (current->data.id == patientID) {
+            return current;
+        }
+        current = current->next;
+    }
+
     return nullptr;
 }
 
-// TODO: same as above, for const objects
 const Node* HospitalSystem::findNode(int patientID) const {
+    const Node* current = head;
+
+    while (current != nullptr) {
+        if (current->data.id == patientID) {
+            return current;
+        }
+        current = current->next;
+    }
+
     return nullptr;
 }
 
-// TODO: add a new node at the end of the linked list
 void HospitalSystem::appendPatient(const Patient& patient) {
+    Node* newNode = new Node(patient);
+
+    if (head == nullptr) {
+        head = newNode;
+        return;
+    }
+
+    Node* current = head;
+    while (current->next != nullptr) {
+        current = current->next;
+    }
+
+    current->next = newNode;
 }
 
-// TODO: convert 1/2/3 to "High"/"Medium"/"Low"
 string HospitalSystem::priorityName(int priority) const {
-    return "";
+    if (priority == 1) return "High";
+    if (priority == 2) return "Medium";
+    return "Low";
 }
