@@ -1,0 +1,21 @@
+Patient ID,Name,Age,Gender,Phone,Address,Priority,Total Bill,Payment Status,Check-ups,Treatments
+1001,"Dara Sok",25,"Male","=""012345100""","Phnom Penh","High","$15.00","Paid",1,1
+1002,"Sreyneang Kim",30,"Female","=""012345101""","Kandal","Medium","$30.00","Unpaid",0,0
+1003,"Sokha Chan",22,"Male","=""012345102""","Kampot","Low","$45.00","Paid",1,1
+1004,"Vanna Lim",45,"Female","=""012345103""","Siem Reap","High","$60.00","Unpaid",0,0
+1005,"Pisey Heng",35,"Female","=""012345104""","Battambang","Medium","$75.00","Paid",1,1
+1006,"Bopha Chea",28,"Female","=""012345105""","Phnom Penh","Low","$90.00","Unpaid",0,0
+1007,"Rithy Mao",50,"Male","=""012345106""","Takeo","High","$105.00","Paid",1,1
+1008,"Mony Kong",19,"Male","=""012345107""","Kandal","Medium","$120.00","Unpaid",0,0
+1009,"Sophea Yin",40,"Female","=""012345108""","Kampong Cham","Low","$135.00","Paid",1,1
+1010,"Nita Ly",32,"Female","=""012345109""","Phnom Penh","High","$150.00","Unpaid",0,0
+1011,"Davy Sun",27,"Male","=""012345110""","Kampot","Medium","$165.00","Paid",1,1
+1012,"Borey Phan",38,"Male","=""012345111""","Prey Veng","Low","$180.00","Unpaid",0,0
+1013,"Sreymom Keo",24,"Female","=""012345112""","Siem Reap","High","$195.00","Paid",1,1
+1014,"Vicheka Touch",55,"Male","=""012345113""","Kandal","Medium","$210.00","Unpaid",0,0
+1015,"Kanha Em",31,"Female","=""012345114""","Takeo","Low","$225.00","Paid",1,1
+1016,"Ratha Ouk",42,"Male","=""012345115""","Phnom Penh","High","$240.00","Unpaid",0,0
+1017,"Sophal Noun",29,"Male","=""012345116""","Kampong Thom","Medium","$255.00","Paid",1,1
+1018,"Malis Tep",36,"Female","=""012345117""","Kampot","Low","$270.00","Unpaid",0,0
+1019,"Chenda Ros",21,"Female","=""012345118""","Battambang","High","$285.00","Paid",1,1
+1020,"Veasna Sok",48,"Male","=""012345119""","Phnom Penh","Medium","$300.00","Unpaid",0,0
