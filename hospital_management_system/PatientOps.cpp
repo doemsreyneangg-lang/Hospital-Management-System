@@ -102,20 +102,69 @@ void HospitalSystem::displayPatients() const {
     cout << string(116, '-') << '\n';
 }
 
-void HospitalSystem::searchPatient() const {
-    cout << "\n===== SEARCH PATIENT =====\n";
-    int id = readInt("Enter patient ID: ");
+// void HospitalSystem::searchPatient() const {
+//     cout << "\n===== SEARCH PATIENT =====\n";
+//     int id = readInt("Enter patient ID: ");
 
-    const Node* current = head;
-    while (current != nullptr) {
-        if (current->data.id == id) {
-            showPatient(current->data);
-            return;
+//     const Node* current = head;
+//     while (current != nullptr) {
+//         if (current->data.id == id) {
+//             showPatient(current->data);
+//             return;
+//         }
+//         current = current->next;
+//     }
+
+//     cout << "Patient not found.\n";
+// }
+
+void HospitalSystem::searchPatient() const {
+    cout << "\n========== SEARCH PATIENT ==========\n";
+    cout << "1. Search by Patient ID\n";
+    cout << "2. Search by Phone Number\n";
+    cout << "====================================\n";
+
+    int choice = readInt("Choose search option: ");
+
+    Node* current = head;
+    bool found = false;
+
+    if (choice == 1) {
+        int id = readInt("Enter Patient ID: ");
+
+        while (current != nullptr) {
+            if (current->data.id == id) {
+                cout << "\nPatient found successfully!\n";
+                showPatient(current->data);
+                found = true;
+                break;
+            }
+
+            current = current->next;
         }
-        current = current->next;
+
+    } else if (choice == 2) {
+        string phone = readText("Enter Phone Number: ");
+
+        while (current != nullptr) {
+            if (current->data.phone == phone) {
+                cout << "\nPatient found successfully!\n";
+                showPatient(current->data);
+                found = true;
+                break;
+            }
+
+            current = current->next;
+        }
+
+    } else {
+        cout << "\nInvalid search option!\n";
+        return;
     }
 
-    cout << "Patient not found.\n";
+    if (!found) {
+        cout << "\nPatient not found!\n";
+    }
 }
 
 void HospitalSystem::updatePatient() {
