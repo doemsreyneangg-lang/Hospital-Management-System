@@ -30,7 +30,7 @@ public:
 
     // 1 = High, 2 = Medium, 3 = Low
     int priority = 3;
-
+    double remainingBalance = 0.0;
     double totalBill = 0.0;
     bool billPaid = false;
 

@@ -57,66 +57,68 @@ void HospitalSystem::addPatient() {
 }
 
 void HospitalSystem::displayPatients() const {
-    cout << "\n============================== ALL PATIENTS ==============================\n";
+        cout << "\n============================== ALL PATIENTS ==============================\n";
 
-    if (head == nullptr) {
-        cout << "No patient records found.\n";
-        return;
-    }
+        if (head == nullptr) {
+            cout << "No patient records found.\n";
+            return;
+        }
 
-    cout << left
-         << setw(12) << "Patient ID"
-         << setw(20) << "Name"
-         << setw(6)  << "Age"
-         << setw(10) << "Gender"
-         << setw(15) << "Phone"
-         << setw(18) << "Address"
-         << setw(10) << "Priority"
-         << setw(13) << "Total Bill"
-         << setw(12) << "Payment"
-         << '\n';
-
-    cout << string(116, '-') << '\n';
-
-    Node* current = head;
-
-    while (current != nullptr) {
-        const Patient& p = current->data;
-
+        // Table header
         cout << left
-             << setw(12) << p.id
-             << setw(20) << p.name
-             << setw(6)  << p.age
-             << setw(10) << p.gender
-             << setw(15) << p.phone
-             << setw(18) << p.address
-             << setw(10) << priorityName(p.priority)
-             << "$" << left << setw(12)
-             << fixed << setprecision(2) << p.totalBill
-             << setw(12) << (p.billPaid ? "Paid" : "Unpaid")
-             << '\n';
+            << setw(12) << "Patient ID"
+            << setw(20) << "Name"
+            << setw(6)  << "Age"
+            << setw(10) << "Gender"
+            << setw(15) << "Phone"
+            << setw(18) << "Address"
+            << setw(10) << "Priority"
+            << setw(13) << "Total Bill"
+            << setw(12) << "Payment"
+            << setw(14) << "Current Pay"
+            << setw(15) << "Check-up Date"
+            << setw(15) << "Check-up Time"
+            << '\n';
 
-        current = current->next;
+        cout << string(160, '-') << '\n';
+
+        Node* current = head;
+
+        while (current != nullptr) {
+            const Patient& p = current->data;
+
+            // Get the latest check-up
+            string checkupDate = "N/A";
+            string checkupTime = "N/A";
+
+            if (!p.checkups.empty()) {
+                const Checkup& latest = p.checkups.back();
+                checkupDate = latest.date;
+                checkupTime = latest.time;
+            }
+
+            cout << left
+                << setw(12) << p.id
+                << setw(20) << p.name
+                << setw(6)  << p.age
+                << setw(10) << p.gender
+                << setw(15) << p.phone
+                << setw(18) << p.address
+                << setw(10) << priorityName(p.priority)
+                << "$" << setw(12) << fixed << setprecision(2)
+                << p.totalBill
+                << setw(12) << (p.billPaid ? "Paid" : "Unpaid")
+                << "$" << setw(13) << fixed << setprecision(2)
+                << p.remainingBalance
+                << setw(15) << checkupDate
+                << setw(15) << checkupTime
+                << '\n';
+
+            current = current->next;
+        }
+
+        cout << string(160, '-') << '\n';
     }
-
-    cout << string(116, '-') << '\n';
-}
-
-// void HospitalSystem::searchPatient() const {
-//     cout << "\n===== SEARCH PATIENT =====\n";
-//     int id = readInt("Enter patient ID: ");
-
-//     const Node* current = head;
-//     while (current != nullptr) {
-//         if (current->data.id == id) {
-//             showPatient(current->data);
-//             return;
-//         }
-//         current = current->next;
-//     }
-
-//     cout << "Patient not found.\n";
-// }
 
 void HospitalSystem::searchPatient() const {
     cout << "\n========== SEARCH PATIENT ==========\n";
